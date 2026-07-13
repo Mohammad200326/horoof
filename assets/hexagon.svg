@@ -1,0 +1,32 @@
+<!-- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+  <path d="M 5.3378906 2 L 0.671875 10 L 5.3378906 18 L 14.662109 18 L 19.328125 10 L 14.662109 2 Z"
+    fill="white" stroke="#5a3e8e" stroke-width="0.8" stroke-linejoin="round"/>
+</svg> -->
+<!-- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="
+    M 27,4 
+    Q 20,4 17,10
+    L 3,35
+    Q 0,41 3,47
+    L 17,72
+    Q 20,78 27,78
+    L 73,78
+    Q 80,78 83,72
+    L 97,47
+    Q 100,41 97,35
+    L 83,10
+    Q 80,4 73,4 Z"
+    fill="white"
+    stroke="#5a3e8e"
+    stroke-width="5"
+    stroke-linejoin="round"
+  />
+</svg> -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 116">
+  <path d="M 50,2 L 98,27 L 98,89 L 50,114 L 2,89 L 2,27 Z"
+    fill="white"
+    stroke="#b8956a"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+</svg>

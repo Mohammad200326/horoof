@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1a1a1a" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="style.css" />
+    <title>حروف من نور</title>
+  </head>
+  <body>
+    <div class="app-game" id="appGame">
+      <!-- Floating back button -->
+      <header class="hero-game">
+        <a
+          class="top-link back-link"
+          href="index.html"
+          aria-label="العودة للرئيسية"
+          >← رئيسية</a
+        >
+      </header>
+
+      <!-- Game grid: board + optional panel -->
+      <div class="game-layout" id="gameLayout">
+        <!-- Board -->
+        <section class="board-side" id="boardSide">
+          <div class="board-shell" id="boardShell" aria-label="لوحة اللعبة">
+            <div
+              id="board"
+              class="board"
+              role="grid"
+              aria-label="شبكة اللعبة"
+            ></div>
+          </div>
+          <p id="winMessage" class="win-message" aria-live="polite"></p>
+          <button id="resetBtn" class="reset-btn" type="button">
+            ↺ إعادة تعيين
+          </button>
+        </section>
+
+        <!-- Question panel (questions mode only) -->
+        <aside id="questionPanel" class="question-panel" hidden>
+          <div class="panel-letter-wrap">
+            <div id="panelLetterHex" class="panel-letter-hex">؟</div>
+          </div>
+
+          <p id="panelStatus" class="panel-status">اختر خلية لعرض السؤال</p>
+
+          <div class="panel-answer-wrap">
+            <p id="panelAnswer" class="panel-answer" hidden></p>
+          </div>
+
+          <div class="panel-actions">
+            <button id="revealAnswerBtn" class="panel-btn" type="button">
+              عرض الإجابة
+            </button>
+            <button
+              id="newQuestionBtn"
+              class="panel-btn panel-btn-secondary"
+              type="button"
+            >
+              سؤال جديد
+            </button>
+          </div>
+
+          <div class="score-wrap">
+            <button
+              id="blackScoreBtn"
+              class="score-btn score-btn-black"
+              type="button"
+            >
+              ▲ الأسود <span id="blackScore">0</span>
+            </button>
+            <button
+              id="brownScoreBtn"
+              class="score-btn score-btn-brown"
+              type="button"
+            >
+              ▲ البني <span id="brownScore">0</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,933 @@
+/* ══════════════════════════════════════
+   حروف من نور — Complete CSS
+══════════════════════════════════════ */
+
+@font-face {
+  font-family: "DimaNaskh";
+  src: url("./fonts/DimaNaskh.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "DG-Faseh";
+  src: url("./fonts/DG-Faseh-Regular.ttf") format("truetype");
+}
+
+:root {
+  --bg: #f8f5f0;
+  --ink: #1a1a1a;
+  --brown: #8b5e3c;
+  --gold: #d4af37;
+  --cell-default: #f2eee8;
+  --cell-highlight: #ffc800;
+  --cell-size: clamp(48px, 14vmin, 96px);
+  /* pointed-top hex: vertical distance between row centers = cell-size * 0.75
+     so margin-top = 0.75 * cell-size - cell-size = -0.25 * cell-size
+     BUT we need rows to truly tessellate: overlap = cell-size * 0.5 */
+  --row-overlap: calc(var(--cell-size) * -0.3);
+  --edge-thickness: clamp(8px, 1.4vw, 13px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100dvw;
+  height: 100dvh;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(90, 70, 51, 0.03) 0 1.2px,
+      transparent 1.2px
+    ),
+    radial-gradient(
+      circle at 80% 75%,
+      rgba(90, 70, 51, 0.03) 0 1.2px,
+      transparent 1.2px
+    ),
+    linear-gradient(
+      30deg,
+      rgba(26, 26, 26, 0.018) 12%,
+      transparent 12.5%,
+      transparent 87%,
+      rgba(26, 26, 26, 0.018) 87.5%
+    ),
+    linear-gradient(
+      150deg,
+      rgba(26, 26, 26, 0.018) 12%,
+      transparent 12.5%,
+      transparent 87%,
+      rgba(26, 26, 26, 0.018) 87.5%
+    );
+  background-size:
+    180px 180px,
+    180px 180px,
+    100px 58px,
+    100px 58px;
+}
+
+/* ══ HOME PAGE ══════════════════════ */
+.app-home {
+  width: 100dvw;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1.2rem, 4vh, 2.4rem);
+  padding: 1rem;
+}
+
+.hero {
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: "DimaNaskh", serif;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.4rem;
+}
+
+.hero h1::after {
+  content: "";
+  position: absolute;
+  right: 10%;
+  left: 10%;
+  bottom: 0;
+  height: 1.5px;
+  background: linear-gradient(to left, transparent, var(--gold), transparent);
+}
+
+.hero-subtitle {
+  margin: 0.6rem 0 0;
+  opacity: 0.75;
+  font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+}
+
+.home-actions {
+  width: min(100%, 380px);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.main-btn {
+  display: block;
+  width: 100%;
+  border: 1.5px solid rgba(26, 26, 26, 0.22);
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.8rem 1rem;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+  min-height: 3rem;
+  transition:
+    background 0.18s,
+    border-color 0.18s;
+}
+
+.main-btn:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+.main-btn-secondary {
+  background: rgba(139, 94, 60, 0.1);
+}
+.main-btn-secondary:hover {
+  background: rgba(139, 94, 60, 0.2);
+}
+/* ── Home animations ── */
+.hero-ornament {
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  animation: fadeDown 0.7s ease 0.1s forwards;
+}
+
+.hero-ornament-bottom {
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 1.5s forwards;
+}
+
+.hero h1 {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: riseUp 0.85s cubic-bezier(0.22, 0.68, 0, 1.2) 0.4s forwards;
+}
+
+.hero-gold-line {
+  width: 0;
+  height: 1.5px;
+  background: linear-gradient(to left, transparent, var(--gold), transparent);
+  animation: expandLine 0.7s ease 1s forwards;
+  margin: 0 auto;
+}
+
+.home-actions {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: fadeUp 0.6s ease 1.4s forwards;
+  pointer-events: none;
+}
+
+.home-actions.anim-done {
+  pointer-events: auto;
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes riseUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes expandLine {
+  from {
+    width: 0;
+  }
+  to {
+    width: 200px;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.no-intro .hero-ornament,
+.no-intro .hero-ornament-bottom,
+.no-intro .hero h1,
+.no-intro .hero-gold-line,
+.no-intro .home-actions {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+/* ══ GAME PAGE ══════════════════════ */
+.app-game {
+  width: 100dvw;
+  height: 100dvh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hero-game {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  z-index: 30;
+}
+
+.top-link {
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(26, 26, 26, 0.22);
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1;
+  backdrop-filter: blur(4px);
+}
+
+/* ── Game layout ── */
+.game-layout {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  overflow: hidden;
+}
+
+.app-game.mode-classic .game-layout {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  place-items: center;
+}
+
+.app-game.mode-questions .game-layout {
+  grid-template-columns: 1fr;
+  grid-template-rows: 56fr 44fr;
+}
+
+@media (orientation: landscape) and (min-width: 540px) {
+  .app-game.mode-questions .game-layout {
+    grid-template-columns: 38fr 62fr;
+    grid-template-rows: 1fr;
+  }
+  .app-game.mode-questions .question-panel {
+    order: -1;
+  }
+}
+
+/* ── Board side ── */
+.board-side {
+  direction: ltr;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* background: conic-gradient(
+    from -45deg at 50% 50%,
+    #1a1a1a 0deg 90deg,
+    var(--brown) 90deg 180deg,
+    #1a1a1a 180deg 270deg,
+    var(--brown) 270deg 360deg
+  ); */
+  background: conic-gradient(
+    from -63deg at 50% 50%,
+    #1a1a1a 0deg 126deg,
+    var(--brown) 126deg 180deg,
+    #1a1a1a 180deg 306deg,
+    var(--brown) 306deg 360deg
+  );
+  /* background: conic-gradient(
+    from -45deg at 50% 50%,
+    #1a2744 0deg 90deg,
+    #c8902a 90deg 180deg,
+    #1a2744 180deg 270deg,
+    #c8902a 270deg 360deg
+  ); */
+}
+
+/* ── Board shell ── */
+.board-shell {
+  position: relative;
+  padding: calc(var(--edge-thickness) + 3px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+  flex-shrink: 0;
+}
+
+/* ── Edge bars ── */
+.edge {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(0.48rem, 1vw, 0.65rem);
+  color: #f8f5f0;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.edge-top,
+.edge-bottom {
+  left: var(--edge-thickness);
+  right: var(--edge-thickness);
+  height: var(--edge-thickness);
+  background: #1a1a1a;
+}
+.edge-top {
+  top: 0;
+}
+.edge-bottom {
+  bottom: 0;
+}
+
+.edge-left,
+.edge-right {
+  top: var(--edge-thickness);
+  bottom: var(--edge-thickness);
+  width: var(--edge-thickness);
+  background: var(--brown);
+}
+.edge-left {
+  left: 0;
+}
+.edge-right {
+  right: 0;
+}
+
+.edge-left span,
+.edge-right span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* ── Board ── */
+.board {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: max-content;
+  flex-shrink: 0;
+  overflow: visible;
+  /* margin-inline: calc(var(--cell-size) * 0.03); */
+}
+
+.path-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ── Rows ── */
+.row {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  overflow: visible;
+}
+
+.row + .row {
+  margin-top: var(--row-overlap);
+}
+
+/* odd rows shift right by half cell */
+.row.offset {
+  margin-inline-start: calc(var(--cell-size) * 0.5);
+}
+
+/* ── Cells ── */
+.cell {
+  width: var(--cell-size);
+  aspect-ratio: 100 / 116; /* نفس نسبة الـ viewBox */
+  margin-inline: calc(var(--cell-size) * -0.01);
+  background: url("./assets/hexagon.svg") center/100% 100% no-repeat;
+  flex-shrink: 0;
+  border: none;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  /* background: url("./assets/hexagon.svg") center/100% 100% no-repeat; */
+  color: var(--ink);
+  font-family: "DG-Faseh", serif;
+  font-size: clamp(1.15rem, 2.6vw, 1.8rem);
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition:
+    color 0.2s ease,
+    transform 0.14s ease,
+    filter 0.2s ease;
+  z-index: 0;
+  overflow: visible;
+}
+
+/* حذف ::before و::after تماماً — SVG يتولى الشكل */
+
+.cell:active {
+  transform: scale(0.93);
+}
+
+/* states — نغير الـ SVG عبر data URI ملوّن */
+.cell.highlight {
+  background-image: url("./assets/hexagon-highlight.svg");
+  color: #3a2800;
+}
+.cell.black {
+  background-image: url("./assets/hexagon-black.svg");
+  color: #fff;
+}
+.cell.brown {
+  background-image: url("./assets/hexagon-brown.svg");
+  color: #fff;
+}
+.cell.win.black {
+  background-image: url("./assets/hexagon-black.svg");
+}
+.cell.win.brown {
+  background-image: url("./assets/hexagon-brown.svg");
+}
+
+@keyframes win-pulse {
+  from {
+    filter: brightness(1);
+  }
+  to {
+    filter: brightness(1.15) drop-shadow(0 0 6px rgba(212, 175, 55, 0.8));
+  }
+}
+
+.board.locked .cell {
+  cursor: not-allowed;
+}
+.board.locked .cell:not(.win) {
+  opacity: 0.45;
+}
+.board-side::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+}
+
+.board-side.game-over::after {
+  opacity: 1;
+}
+/* ── Cell entrance animation ── */
+@keyframes cellPop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.cell.entering {
+  animation: cellPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ── Win message ── */
+.win-message {
+  position: absolute;
+  bottom: 3.2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  white-space: nowrap;
+  font-size: clamp(1rem, 3vw, 1.35rem);
+  font-weight: 700;
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+  pointer-events: none;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+}
+.win-message.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Reset button ── */
+.reset-btn {
+  position: absolute;
+  bottom: 0.6rem;
+  right: 0.6rem;
+  z-index: 10;
+  border: 1px solid rgba(26, 26, 26, 0.2);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  padding: 0.38rem 0.8rem;
+  font: inherit;
+  font-size: clamp(0.75rem, 1.6vw, 0.9rem);
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+/* ── SVG win path ── */
+.winning-trace {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.7));
+}
+
+.path-particles circle {
+  fill: rgba(212, 175, 55, 0.9);
+  filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.8));
+  animation: sparkle 1.6s ease-in-out infinite;
+}
+
+.path-mover {
+  fill: var(--gold);
+  filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.95));
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* ══ QUESTION PANEL ══════════════════ */
+.question-panel {
+  background: rgba(242, 238, 232, 0.7);
+  border-top: 1px solid rgba(26, 26, 26, 0.1);
+  padding: clamp(0.5rem, 2vw, 0.9rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.3rem, 1vh, 0.6rem);
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+@media (orientation: landscape) and (min-width: 540px) {
+  .question-panel {
+    border-top: none;
+    border-right: 1px solid rgba(26, 26, 26, 0.1);
+    padding: clamp(0.6rem, 2vh, 1rem) clamp(0.6rem, 1.5vw, 1rem);
+  }
+}
+
+.panel-letter-wrap {
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.panel-letter-hex {
+  width: clamp(36px, 5.5vmin, 54px);
+  aspect-ratio: 1;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  background: #fff;
+  border: 1px solid rgba(26, 26, 26, 0.18);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: clamp(0.9rem, 2vmin, 1.2rem);
+}
+
+.panel-status {
+  margin: 0;
+  line-height: 1.5;
+  font-size: clamp(0.8rem, 1.8vw, 1rem);
+  flex: 1;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+.panel-answer-wrap {
+  flex-shrink: 0;
+}
+
+.panel-answer {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  padding: 0.45rem 0.6rem;
+  font-size: clamp(0.8rem, 1.8vw, 0.98rem);
+  margin: 0;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.panel-actions,
+.score-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.panel-btn,
+.score-btn {
+  border: 0;
+  border-radius: 10px;
+  padding: clamp(0.35rem, 1vh, 0.55rem) 0.4rem;
+  font: inherit;
+  font-size: clamp(0.75rem, 1.5vw, 0.92rem);
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 2rem;
+  touch-action: manipulation;
+}
+
+.panel-btn {
+  background: #1a1a1a;
+  color: #fff;
+}
+.panel-btn-secondary {
+  background: var(--brown);
+  color: #fff;
+}
+.score-btn-black {
+  background: #1a1a1a;
+  color: #fff;
+}
+.score-btn-brown {
+  background: var(--brown);
+  color: #fff;
+}
+
+@media (orientation: portrait) and (max-width: 480px) {
+  .panel-actions,
+  .score-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ══ QUESTIONS MANAGER PAGE ══════════ */
+.app-questions {
+  width: 100dvw;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 0.7rem;
+  overflow: hidden;
+  padding: 0.7rem;
+}
+
+@media (min-width: 780px), (orientation: landscape) and (min-width: 600px) {
+  .app-questions {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr;
+  }
+}
+
+.manager-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.manager-header h1 {
+  margin: 0;
+  font-size: clamp(1.3rem, 3.5vw, 2rem);
+  font-weight: 700;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.3rem;
+}
+
+.manager-header h1::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(to left, transparent, var(--gold), transparent);
+}
+
+.manager-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(26, 26, 26, 0.12);
+  border-radius: 14px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.question-form {
+  display: grid;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.field {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.field span,
+.field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.field select,
+.field textarea {
+  border: 1px solid rgba(26, 26, 26, 0.2);
+  border-radius: 10px;
+  background: #fff;
+  padding: 0.48rem 0.6rem;
+  font: inherit;
+  font-size: clamp(0.88rem, 2vw, 1rem);
+  resize: none;
+  touch-action: manipulation;
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  font-weight: 700;
+  flex-shrink: 0;
+  color: #4a3520;
+}
+
+.question-list-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.questions-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.question-group {
+  margin-bottom: 0.2rem;
+}
+
+.question-group h3 {
+  margin: 0 0 0.3rem;
+  color: var(--brown);
+  font-size: clamp(0.85rem, 1.8vw, 0.98rem);
+  font-weight: 700;
+}
+
+.question-item {
+  background: rgba(248, 245, 240, 0.9);
+  border: 1px solid rgba(26, 26, 26, 0.08);
+  border-radius: 10px;
+  padding: 0.5rem 0.65rem;
+}
+
+.question-item p {
+  margin: 0.1rem 0;
+  font-size: clamp(0.78rem, 1.6vw, 0.9rem);
+  line-height: 1.45;
+}
+
+.delete-btn {
+  margin-top: 0.3rem;
+  border: 1px solid rgba(26, 26, 26, 0.16);
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.delete-btn:hover {
+  background: #ffe8e8;
+  border-color: #c00;
+  color: #c00;
+}
+
+.empty-note {
+  opacity: 0.6;
+  font-size: 0.88rem;
+  padding: 0.5rem 0;
+}
+
+/* ══ CELL SIZE — responsive ══════════ */
+@media (orientation: portrait) {
+  :root {
+    --cell-size: clamp(48px, 16vw, 88px);
+    --row-overlap: calc(var(--cell-size) * -0.3);
+  }
+}
+
+@media (orientation: landscape) {
+  :root {
+    --cell-size: clamp(44px, 15vh, 88px);
+    --row-overlap: calc(var(--cell-size) * -0.32);
+  }
+}
+
+@media (orientation: landscape) and (min-width: 540px) {
+  .app-game.mode-questions {
+    --cell-size: clamp(38px, 13vh, 78px);
+    --row-overlap: calc(var(--cell-size) * -0.32);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 420px) {
+  :root {
+    --cell-size: clamp(36px, 12vh, 64px);
+    --row-overlap: calc(var(--cell-size) * -0.32);
+  }
+  .question-panel {
+    gap: 0.2rem;
+    padding: 0.4rem;
+  }
+  .panel-btn,
+  .score-btn {
+    min-height: 1.7rem;
+    padding: 0.25rem;
+    font-size: 0.72rem;
+  }
+}
